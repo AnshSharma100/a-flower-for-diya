@@ -235,7 +235,7 @@ form.addEventListener('submit', async event => {
     const data = new FormData(form);
     if (mode === 'video' && clip) data.append('video', clip, clip.name);
     if (document.documentElement.hasAttribute('data-pages')) {
-      const { sendWish } = await import('./pages-guest.js?v=direct1');
+      const { sendWish } = await import('./pages-guest.js?v=reconnect2');
       await sendWish(data);
     } else {
       const response = await fetch('/api/wishes', { method: 'POST', body: data });

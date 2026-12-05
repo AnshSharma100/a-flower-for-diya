@@ -102,7 +102,7 @@ export function bindGarden(load) {
         player.hidden = true;
         const progress = node('p','Opening video…','field-help');
         items.push(progress);
-        import('./pages-gift.js?v=direct1').then(module => module.loadVideo(id)).then(url => {
+        import('./pages-gift.js?v=reconnect2').then(module => module.loadVideo(id)).then(url => {
           player.src = fallback.href = url;
           player.hidden = false;
           progress.remove();

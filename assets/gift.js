@@ -1,5 +1,5 @@
-import { bindAlbum } from './album.js?v=direct1';
-import { bindGarden } from './garden.js?v=direct1';
+import { bindAlbum } from './album.js?v=reconnect2';
+import { bindGarden } from './garden.js?v=reconnect2';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,7 +18,7 @@ let nativeFull = false;
 
 async function load(path) {
   if (document.documentElement.hasAttribute('data-pages')) {
-    const { giftData } = await import('./pages-gift.js?v=direct1');
+    const { giftData } = await import('./pages-gift.js?v=reconnect2');
     return giftData(path);
   }
   const response = await fetch(path);
@@ -82,7 +82,7 @@ function syncModel() {
 
 function prepareWheel() {
   if (!photos || preparing) return;
-  preparing = import('./wheel.js?v=direct1').then(({ createWheel }) => {
+  preparing = import('./wheel.js?v=reconnect2').then(({ createWheel }) => {
     model = createWheel(wheelStage, photos, renderFallback);
     model.setFront(wheelDialog.open);
     syncModel();

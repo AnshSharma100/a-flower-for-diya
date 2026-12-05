@@ -1,5 +1,5 @@
-import { decode, importRecipient, keep, openWish, site, stored } from './sealed-wish.js?v=direct1';
-import { inbox } from './inbox.js?v=direct1';
+import { decode, importRecipient, keep, openWish, site, stored } from './sealed-wish.js?v=reconnect2';
+import { inbox } from './inbox.js?v=reconnect2';
 let content, quiz, recipient;
 let reader;
 const flowers = new Map();

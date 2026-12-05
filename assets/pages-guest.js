@@ -1,5 +1,5 @@
-import { decode, keep, seal, site } from './sealed-wish.js?v=direct1';
-import { inbox } from './inbox.js?v=direct1';
+import { decode, keep, seal, site } from './sealed-wish.js?v=reconnect2';
+import { inbox } from './inbox.js?v=reconnect2';
 
 // Notes shared before one-tap delivery still open from their original links.
 const incoming=new URLSearchParams(location.hash.slice(1)).get('flower');
