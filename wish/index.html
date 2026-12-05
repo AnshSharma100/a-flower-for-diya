@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-pages>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f2e8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Wish Diya a happy birthday</title>
+  <meta name="description" content="Write Diya a birthday note or send her a short video.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wish Diya a happy birthday">
+  <meta property="og:description" content="Write Diya a birthday note or send her a short video.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/a-flower-for-diya/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/a-flower-for-diya/assets/site.css?v=botanical">
+  <script type="module" src="/a-flower-for-diya/assets/guest.js"></script>
+<script type="module" src="/a-flower-for-diya/assets/pages-guest.js"></script></head>
+<body class="guest-page">
+  <header class="guest-header"><a class="wordmark" href="/a-flower-for-diya/wish/">For Diya</a></header>
+  <main class="guest-main">
+    <div class="guest-copy">
+      <h1 id="guest-heading">Wish <em>Diya</em> a<br> happy birthday.</h1>
+      <p>Leave her a note or a short video.</p>
+      <img class="guest-flower" src="/a-flower-for-diya/art/poppy.webp" alt="" decoding="async">
+    </div>
+    <section class="guest-card" aria-labelledby="guest-heading">
+      <div id="wish-compose">
+        <form id="wish-form">
+          <div class="wish-modes" role="group" aria-label="Type of wish">
+            <button type="button" data-mode="note" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#envelope"></use></svg> Write a note</button>
+            <button type="button" data-mode="video" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#camera"></use></svg> Add a video</button>
+          </div>
+          <div class="field">
+            <label for="wish-name">Your name <small>(optional)</small></label>
+            <input type="text" id="wish-name" name="name" maxlength="60" autocomplete="name">
+          </div>
+          <div id="video-fields" hidden>
+            <div class="video-actions">
+              <button class="button outline" id="camera-start" type="button"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#camera"></use></svg> Open camera</button>
+              <label class="button outline upload-button" for="video-upload"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#upload"></use></svg> Upload a video</label>
+              <input id="video-upload" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="file-picker">
+            </div>
+            <div class="video-preview" id="video-preview" hidden>
+              <video id="preview-player" playsinline></video>
+              <div class="record-status" id="record-status" role="status" hidden></div>
+            </div>
+            <div class="video-actions tight" id="recorder-actions" hidden>
+              <button type="button" class="button primary" id="record-toggle">Record</button>
+              <button type="button" class="text-button" id="cancel-camera">Close camera</button>
+            </div>
+            <div class="video-actions tight" id="clip-actions" hidden>
+              <button type="button" class="text-button" id="remove-video">Remove video</button>
+              <button type="button" class="text-button" id="redo-video">Record again</button>
+            </div>
+            <p class="field-help" id="video-hint">Record up to 30 seconds or upload a clip up to 24 MB.</p>
+            <p class="form-status" id="video-error" role="status" hidden></p>
+          </div>
+          <div class="field message-field">
+            <div class="label-row">
+              <label for="wish-message" id="wish-message-label">Your message</label>
+              <button type="button" id="suggest-prompt" class="text-button"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#spark"></use></svg> Need an idea?</button>
+            </div>
+            <p class="writing-prompt" id="writing-prompt" role="status" hidden></p>
+            <textarea id="wish-message" name="message" rows="4" maxlength="600" placeholder="Happy birthday, Diya…"></textarea>
+          </div>
+          <div class="honeypot" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <button class="button primary guest-submit" type="submit"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#heart"></use></svg> Prepare birthday wish</button>
+          <p class="form-status" id="wish-error" role="status" hidden></p>
+          <p class="field-help privacy-note"><svg class="icon" aria-hidden="true"><use href="/a-flower-for-diya/assets/icons.svg#lock"></use></svg> You’ll get a sealed wish to send to Diya.</p>
+        </form>
+      </div>
+      <div id="wish-sent" class="wish-sent" hidden tabindex="-1">
+        <h2>Wish <em>ready.</em></h2>
+        <p>There’s a flower for your wish in Diya’s field.</p>
+        <div id="wish-delivery" class="video-actions"></div><button type="button" id="send-another" class="button outline">Send another wish</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

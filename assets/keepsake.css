@@ -1,0 +1,210 @@
+.gift-page{overflow-x:clip;background:#f7f0e3}
+.masthead{position:sticky;z-index:8;top:0;min-height:62px;background:linear-gradient(#f7f0e3f5,#f7f0e3de);backdrop-filter:blur(9px)}
+.archive-link{min-height:37px;padding:.35rem .84rem;border-color:#c8b8a666;background:#f9f3e6b8;color:#665247;font-size:.83rem}
+.archive-link .icon{width:15px;height:15px}
+.gift-page main{overflow:clip}
+.opening,.letter-moment,.album-moment,.wheel-moment{position:relative;isolation:isolate;text-align:center}
+.opening{
+  display:flex;min-height:min(85svh,840px);flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(1.7rem,5vh,3.25rem) 1.1rem clamp(3.5rem,7vh,6rem);
+  background:linear-gradient(to top,var(--paper),transparent 12%),radial-gradient(ellipse at 51% 52%,#fff7e9 0%,#f3e7d4 67%,transparent 95%);
+}
+.opening::before{
+  position:absolute;z-index:-1;inset:0;content:'';pointer-events:none;opacity:.43;
+  background:linear-gradient(126deg,transparent 13%,#dccdb660 20%,transparent 33%,#fff9e4a0 48%,transparent 60%);
+  mask-image:linear-gradient(transparent,#000 20%,#000 64%,transparent);
+}
+.opening::after{position:absolute;z-index:-1;inset:0;content:'';background:url('/a-flower-for-diya/assets/paper.png');opacity:.3;pointer-events:none}
+.opening-type h1{display:grid;justify-items:center;gap:.1rem}
+.opening-type h1 span{font:400 clamp(2.6rem,4.35vw,4.1rem)/.94 var(--pen);color:#695143;letter-spacing:0}
+.opening-type h1 em{font:500 italic clamp(4.3rem,8.65vw,8.2rem)/.97 var(--serif);letter-spacing:-.058em}
+.parcel{
+  display:block;width:clamp(16rem,35vw,28rem);max-width:83vw;aspect-ratio:1024/588;
+  margin:clamp(2.15rem,5.5vh,4rem) auto 1.5rem;padding:0;border:0;background:transparent;perspective:1000px;
+}
+.envelope-model{
+  position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transform:rotateZ(-7deg) rotateX(var(--tilt-x,6deg)) rotateY(var(--tilt-y,-5deg));
+  transition:transform .65s var(--motion);will-change:transform;
+}
+.envelope-face{position:absolute;inset:0;display:block;backface-visibility:hidden;transform-style:preserve-3d}
+.envelope-front{transform:translateZ(1.3px);filter:drop-shadow(4px 12px 8px #71533d36) drop-shadow(12px 22px 16px #76573525)}
+.envelope-front img{width:100%;height:100%}
+.envelope-front .address{top:44%;font-size:clamp(2.68rem,4.6vw,4.3rem)}
+.envelope-back{transform:rotateY(180deg) translateZ(1px);filter:drop-shadow(5px 12px 8px #5744333b)}
+.back-paper,.pocket,.flap,.slipped-letter{position:absolute;inset:0}
+.back-paper{border-radius:1.8% 1.3% 1.6% 1.3%;background:#c3a986 url('/a-flower-for-diya/art/leaf.webp') center/cover}
+.slipped-letter{inset:3% 5% 9%;border-radius:1%;background:#f6e9cf url('/a-flower-for-diya/art/letter.webp') center/cover;transform-origin:center bottom}
+.pocket,.flap{background:url('/a-flower-for-diya/art/envelope-back.webp') center/100% 100% no-repeat}
+.pocket{clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.flap{clip-path:polygon(0 0,100% 0,100% 4%,55% 58%,52% 69%,47% 68%,44% 59%,0 5%);transform-origin:50% 1%;transition:transform .38s ease}
+.opening.unsealing .envelope-model{transform:rotateZ(-3deg) rotateX(8deg) rotateY(180deg)}
+.opening.unsealing .flap{transform:rotateX(151deg);transition-delay:.37s}
+.opening.unsealing .slipped-letter{animation:slip-out .38s .50s var(--motion) forwards}
+@keyframes slip-out{to{transform:translateY(-28%) rotate(2deg)}}
+.envelope-link{margin-top:.35rem}
+.letter-moment{padding:clamp(2.5rem,7vw,6.5rem) 0 clamp(2.8rem,7vw,6rem);background:radial-gradient(ellipse at 60% 41%,#ede0ca88,transparent 65%)}
+.letter-wrap{position:relative;width:min(100% - 4rem,39rem);margin:0 auto 2rem;text-align:left}
+.handwritten-letter{position:relative;min-height:30rem;isolation:isolate}
+.stationery{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;transform:rotate(-.65deg);filter:drop-shadow(2px 5px 3px #6a4a2f18) drop-shadow(7px 15px 14px #69513925)}
+.letter-ink{position:relative;padding:clamp(2rem,5.1vw,3.65rem) clamp(1.6rem,5.95vw,4rem) clamp(2.4rem,5.75vw,4.35rem);color:#473a31}
+.letter-ink h2{margin:0 0 .92rem;font:400 clamp(2.55rem,4.8vw,3.45rem)/1 var(--pen);letter-spacing:0;color:#743e3e}
+#letter-body p,.letter-signoff{font:400 clamp(.97rem,1.25vw,1.055rem)/1.65 var(--type);letter-spacing:-.03em}
+#letter-body p+p{margin-top:.92rem}
+.letter-signoff{margin-top:1.3rem}
+.letter-signoff:empty,.signature:empty{display:none}
+.letter-header{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.version-switch{flex:none;margin-top:.5rem;padding:.3rem .68rem;border:1px solid #ad8d70;border-radius:2rem;background:#faf1dd;color:#74463e;font:500 .8rem/1.5 var(--sans)}
+.version-switch[aria-pressed='true']{background:#784550;color:#fff8ea}
+.long-letter .stationery{display:none}
+.long-letter::before{content:'';position:absolute;z-index:-1;inset:0;border-style:solid;border-width:24px 12px;border-image:url('/a-flower-for-diya/art/letter.webp') 72 40 fill / 24px 12px round;filter:drop-shadow(2px 4px 5px #69513930);pointer-events:none}
+.letter-quiz{font:inherit;font-weight:bold;text-align:left;justify-content:flex-start}
+#letter-body hr{width:30%;margin:2rem auto;border:0;border-top:1px solid #a58e70}
+.long-letter .signature{margin-top:1.3rem}
+.album-page h3.album-dedication{max-width:8em;font-size:clamp(2rem,4.3vw,3.85rem)}
+.album-page .album-print[data-format] img{aspect-ratio:auto;height:auto}
+.album-page .album-print[data-format='portrait']{width:63%}
+.signature{margin:.05rem 0 0 .24rem;font:400 3.3rem/.97 var(--pen);transform:rotate(-3deg);transform-origin:left center;color:#764440}
+.pressed-flower{position:absolute;bottom:4%;left:-8%;width:14%;max-height:11rem;object-fit:contain;transform:rotate(-26deg);filter:saturate(.6) drop-shadow(3px 5px 2px #4d392b36);pointer-events:none}
+.moment-title{font:500 clamp(3rem,6.3vw,5.9rem)/.99 var(--serif);letter-spacing:-.055em}
+.wheel-moment{padding:clamp(2.7rem,6vw,5.3rem) 1rem clamp(3rem,6.8vw,5.5rem);background:radial-gradient(ellipse at 52% 51%,#eed5c0af,transparent 65%)}
+.wheel-moment .moment-title{font-size:clamp(2.5rem,5.2vw,4.8rem)}
+.wheel-home{width:min(100%,68rem);margin:.5rem auto 0}
+.wheel-stage{position:relative;width:100%;height:min(62svh,620px);min-height:360px;cursor:grab;touch-action:pan-y;user-select:none}
+.wheel-stage.dragging{cursor:grabbing}
+.wheel-stage canvas{display:block;width:100%;height:100%}
+.wheel-stage:focus-visible{outline-offset:-6px;border-radius:1.2rem}
+.wheel-tools,.book-controls,.field-tools{display:flex;align-items:center;justify-content:center;gap:1.25rem}
+.wheel-dialog{
+  position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;
+  overflow:hidden;border:0;background:radial-gradient(ellipse at 49% 47%,#fff6e5 9%,#f0e0ca 72%,#e0cbb4);color:var(--ink);
+}
+.wheel-dialog::backdrop{background:#f4e9da}
+.wheel-theater{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 49% 47%,#fff6e5 9%,#f0e0ca 72%,#e0cbb4)}
+#wheel-screen,.wheel-dialog .wheel-stage{width:100%;height:100%;min-height:0;touch-action:none}
+.close-wheel{position:absolute;z-index:2;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));background:#fff6e7e0}
+.wheel-fallback{position:absolute;width:min(76%,48vh);aspect-ratio:1;top:50%;left:50%;border:4px double #aa6d66;border-radius:50%;transform:translate(-50%,-50%)}
+.wheel-fallback img{position:absolute;width:22%;height:25%;padding:1.4% 1.4% 3%;transform:translate(-50%,-50%) rotate(-3deg);object-fit:cover;background:#fffaeb;box-shadow:1px 3px 5px #644f3c40}
+.wheel-dialog .wheel-fallback{width:min(76vw,79vh)}
+.wheel-fallback img{object-fit:contain}
+.album-moment{padding:clamp(2rem,4.8vw,4rem) 0 clamp(3rem,6.7vw,6rem);background:radial-gradient(ellipse at 49% 53%,#ddcdb47a,transparent 67%)}
+.album-frame{position:relative;width:min(86vw,55rem);margin:1.8rem auto 0;perspective:1500px;touch-action:pan-y}
+.album-object{position:relative;width:100%;aspect-ratio:1511/935;filter:drop-shadow(0 5px 3px #5e482827) drop-shadow(5px 15px 15px #58433222)}
+.album-board{width:100%;height:100%;user-select:none;pointer-events:none}
+.album-leaves{position:absolute;inset:4.1% 3.2% 10.5%;display:grid;grid-template-columns:1fr 1fr;perspective:1500px}
+.album-page{display:flex;min-width:0;height:100%;flex-direction:column;justify-content:center;align-items:center;padding:4% 9% 3%;isolation:isolate}
+.album-page:nth-child(2){padding-inline:11% 8%}
+.album-print{position:relative;isolation:isolate;width:100%;margin:0 auto 5%;padding:2.5% 2.5% 5%;background:#fff7e5 url('/a-flower-for-diya/assets/paper.png');box-shadow:1px 3px 4px #62483148;transform:rotate(-3deg)}
+.album-page[data-side='right'] .album-print{width:94%;transform:rotate(3deg)}
+.album-print img{width:100%;aspect-ratio:1.27;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.album-print::before,.album-print::after{position:absolute;z-index:1;width:12%;aspect-ratio:1;content:'';background:linear-gradient(135deg,#554d3a,#373a2c 55%,#756952);box-shadow:0 1px 2px #483a2a45}
+.album-print::before{top:-1%;left:-1%;clip-path:polygon(0 0,100% 0,0 100%)}
+.album-print::after{bottom:-1%;right:-1%;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.album-page[data-side='right'] .album-print::before{width:38%;height:12%;aspect-ratio:auto;top:-5%;left:33%;transform:rotate(-8deg);background:repeating-linear-gradient(100deg,#e8cf9a8c 0 2px,#e8d6b392 2px 4px);clip-path:polygon(1% 8%,96% 0,100% 92%,2% 100%)}
+.album-page[data-side='right'] .album-print::after{display:none}
+.album-page h3{color:#78443f;font:400 clamp(1.9rem,3.6vw,3.15rem)/.98 var(--pen);letter-spacing:0}
+.album-page p{max-width:23em;margin:.35rem auto 0;color:#675342;font:500 italic clamp(1rem,1.58vw,1.2rem)/1.19 var(--serif)}
+.turning-sheet{position:absolute;z-index:3;top:0;bottom:0;width:50%;transform-style:preserve-3d;pointer-events:none}
+.turning-sheet.forward{left:50%;transform-origin:left center}
+.turning-sheet.backward{left:0;transform-origin:right center}
+.turn-side{position:absolute;inset:0;backface-visibility:hidden;background:#eee1c7 url('/a-flower-for-diya/art/leaf.webp') center/100% 100%;box-shadow:0 1px 5px #634e3630}
+.turn-side.reverse{transform:rotateY(180deg)}
+.album-page.single-turn{position:absolute;z-index:3;inset:0;background:var(--sheet) url('/a-flower-for-diya/art/leaf.webp') center/cover;transform-origin:left center}
+.book-controls{gap:.8rem;margin:.4rem auto .4rem;color:var(--muted);font-size:.875rem}
+#book-page{min-width:5.2rem}
+.album-moment>.ink-link{margin-top:.4rem}
+.garden{
+  position:relative;isolation:isolate;min-height:clamp(540px,88svh,890px);overflow:hidden;
+  background:#a9aa79 url('/a-flower-for-diya/art/meadow.webp') center 55%/cover no-repeat;
+}
+.garden::before{position:absolute;z-index:-1;inset:0;content:'';background:linear-gradient(to bottom,var(--paper) 0%,#f7f0e3dc 5%,#f7f0e34a 27%,transparent 47%)}
+.garden-sky{position:relative;z-index:2;display:grid;justify-items:center;gap:1rem;padding:clamp(2.2rem,6vh,5rem) 1rem 0;text-align:center;pointer-events:none}
+.garden-sky>*{pointer-events:auto}
+.garden-sky .moment-title{color:#383d2b}
+.garden-sky .moment-title em{color:#713a37}
+.garden-quiz{min-height:42px;background:#fff8e9df;color:#504534;border-color:#a293778a;box-shadow:0 2px 6px #49371b0b}
+.file-import{position:relative;z-index:2;width:fit-content;max-width:90%;margin:.2rem auto 0;text-align:center}
+.file-import label{min-height:32px;cursor:pointer;color:#403e2e}
+.file-import:focus-within label{outline:2px solid var(--wine)}
+.file-import [role='status']{display:block;background:var(--sheet);border-radius:.4rem}
+.field-window{position:absolute;inset:32% 0 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+.field-window::-webkit-scrollbar{display:none}
+.field-track{position:relative;height:100%;min-width:100%}
+.bloom{position:absolute;display:flex;width:var(--flower-width);height:var(--flower-height);align-items:flex-end;justify-content:center;padding:0;border:0;background:transparent;transform:translate(-50%,-100%);transform-origin:bottom center;isolation:isolate}
+.flower-stem{display:block;width:100%;height:100%;transform-origin:50% 98%;animation:sway var(--sway-time,7s) ease-in-out var(--sway-delay,0s) infinite alternate}
+.flower-stem img{width:100%;height:100%;object-fit:contain;object-position:bottom center;pointer-events:none;filter:drop-shadow(1px 3px 1.5px #50442c35);mask-image:linear-gradient(#000 0 88%,transparent)}
+.bloom[data-depth='0'] .flower-stem{opacity:.88}
+.bloom.sprouting{animation:bloom .92s cubic-bezier(.22,.7,.27,1.1) backwards}
+@keyframes bloom{0%{opacity:0;transform:translate(-50%,-100%) scale(.09,.02)}65%{opacity:1;transform:translate(-50%,-100%) scale(.9,1.06)}100%{transform:translate(-50%,-100%) scale(1)}}
+@keyframes sway{from{transform:rotate(calc(var(--lean) - 2deg))}to{transform:rotate(calc(var(--lean) + 2.5deg))}}
+.bloom:hover,.bloom:focus-visible{z-index:6!important;outline:none}
+.bloom:focus-visible .flower-stem img{filter:drop-shadow(0 0 3px #fff8d8) drop-shadow(0 0 6px #6b2a3a)}
+.flower-name{position:absolute;top:47%;left:50%;max-width:min(9.5rem,27vw);padding:.13rem .5rem;border-radius:.18rem;background:#fff4dce8;box-shadow:1px 2px 3px #3b341f30;color:#433023;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 italic .98rem/1.3 var(--serif);transform:translateX(-50%) rotate(-3deg);opacity:0;transition:opacity .2s}
+.bloom:is(:hover,:focus-visible) .flower-name,.bloom.plot-label .flower-name,.field-track.sparse .flower-name{opacity:1}
+.field-tools{position:absolute;z-index:6;bottom:1rem;left:50%;gap:.55rem;padding:.2rem .42rem;border:1px solid #e4d7bd;border-radius:2rem;background:#fbf2e1e8;color:#4c4834;transform:translateX(-50%);font-size:.82rem}
+.field-tools .round-button{min-height:34px;min-width:34px;width:34px;height:34px;border:0}
+.new-bloom{position:absolute;z-index:6;right:1rem;bottom:1rem;max-width:45%;padding:.48rem .8rem;border:1px solid #c1ae91;border-radius:2rem;background:var(--sheet);color:var(--wine);font-size:.84rem}
+.gift-error{position:fixed;z-index:10;bottom:1rem;left:50%;width:max-content;max-width:calc(100% - 2rem);padding:.55rem .9rem;border-radius:.6rem;background:var(--sheet);transform:translateX(-50%)}
+.paper-dialog{
+  width:min(100% - 1.5rem,38rem);max-height:min(88dvh,54rem);overflow:auto;
+  padding:clamp(1.4rem,4vw,2.55rem);border:0;border-radius:1rem 1.25rem .95rem 1.1rem;
+  background:#fbf4e7 url('/a-flower-for-diya/art/leaf.webp') center/cover;color:var(--ink);
+  box-shadow:0 16px 60px #33271e44;scrollbar-width:thin;overscroll-behavior:contain;
+}
+.paper-dialog::backdrop{background:#302e238a;backdrop-filter:blur(5px)}
+.paper-dialog[open]{animation:lift-in .28s var(--motion)}
+@keyframes lift-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{float:right;position:sticky;z-index:3;top:0;margin:-.4rem -.4rem .35rem .6rem;background:#fcf4e9e8}
+#panel-content{min-width:0}
+#panel-content h2{margin:0 2.8rem 1rem 0;font:500 clamp(2.1rem,5.5vw,3.25rem)/1.03 var(--serif);letter-spacing:-.045em}
+#panel-content h3{margin:.6rem 0;font-size:1.8rem}
+.panel-actions{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem;align-items:center;margin-top:1.15rem}
+.archive-list{clear:both;margin:1.1rem 0;padding:0;list-style:none}
+.archive-list li+li{border-top:1px solid #baa98b70}
+.archive-list button{display:grid;grid-template-columns:2.2rem minmax(0,1fr) auto;width:100%;gap:.7rem;align-items:center;padding:.62rem .25rem;border:0;background:transparent;text-align:left}
+.archive-list button:hover{background:#fff8e54f}
+.archive-list img{width:2.1rem;height:3.5rem;object-fit:contain}
+.archive-list strong{display:block;overflow:hidden;color:#553b32;text-overflow:ellipsis;font:500 1.45rem var(--serif)}
+.archive-list small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.85rem}
+.archive-list time{color:var(--muted);font-size:.78rem}
+.wish-text{clear:both;white-space:pre-wrap;overflow-wrap:anywhere;font:500 1.42rem/1.42 var(--serif)}
+.wish-video,.proof-video{display:block;width:100%;max-height:52dvh;margin-top:.8rem;border-radius:.45rem;background:#201d19}
+.quiz-progress{margin:0 0 .7rem;color:var(--muted);font-size:.86rem}
+.paper-dialog[data-panel='quiz'] h2{max-width:95%;font-size:clamp(1.85rem,4.25vw,2.6rem)!important}
+.quiz-choices{display:grid;clear:both;gap:.48rem;margin-top:1.1rem}
+.quiz-choices button{width:100%;min-height:44px;padding:.59rem .9rem;border:1px solid #c5b398;border-radius:.72rem;background:#fff8eb9e;text-align:left;font:400 1rem/1.4 var(--sans)}
+.quiz-choices button:hover{border-color:#a0716d;background:#fff9ed}
+.quiz-answer{margin:.3rem 0 .9rem;color:#623b35;font:500 italic 1.7rem/1.15 var(--serif)}
+.proof-photo{display:block;width:fit-content;max-width:100%;margin:0 auto}
+.proof-photo img,.proof-video{width:auto;max-width:100%;height:auto;max-height:49dvh;margin:0 auto;object-fit:contain;border-radius:.35rem}
+.proof-video{min-width:9rem}
+.answer-proof{text-align:center;clear:both}
+@media(max-width:700px){
+ .masthead{min-height:54px}
+ .opening{min-height:min(79svh,700px)}
+ .parcel{width:clamp(15rem,68vw,21rem);margin-top:2.4rem}
+ .letter-wrap{width:min(100% - 2.6rem,34rem)}
+ .letter-ink{padding:2rem clamp(1.35rem,5.75vw,2.8rem) 2.65rem}
+ .pressed-flower{width:13%;bottom:1%;left:-3.2%}
+ .wheel-stage{height:clamp(340px,91vw,495px);min-height:0}
+ .wheel-tools{gap:1.1rem}
+ .wheel-moment .moment-title{max-width:12.4em;margin:0 auto}
+ .garden{min-height:max(650px,86svh);background-position:55% 50%}
+ .garden-sky{padding-top:2.65rem}
+}
+@media(max-width:560px){
+ .opening-type h1 em{font-size:clamp(3.7rem,15vw,5.1rem)}
+ .opening-type h1 span{font-size:2.65rem}
+ .album-frame{width:min(87vw,24rem);overflow:clip;border-radius:.45rem .8rem .65rem .3rem}
+ .album-object{width:200%;transform:translateX(-49.6%);aspect-ratio:1511/935}
+ .album-leaves{inset:4% 3.2% 10.5% 51.5%;grid-template-columns:1fr}
+ .album-page,.album-page:nth-child(2){padding:7% 9% 5%}
+ .album-page h3{font-size:clamp(2rem,8vw,2.9rem)}
+ .album-page p{font-size:clamp(1.01rem,4.2vw,1.2rem)}
+ .book-controls{margin-top:.75rem}
+ .field-tools{bottom:.7rem}
+ .new-bloom{bottom:3.85rem;right:.7rem}
+ .archive-list time{display:none}
+ .paper-dialog{max-height:91dvh}
+}
+
