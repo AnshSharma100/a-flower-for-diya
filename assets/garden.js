@@ -85,19 +85,32 @@ export function bindGarden(load) {
     if (!wish) return;
     const items = [];
     if (wish.message) items.push(node('p', wish.message, 'wish-text'));
-    if (wish.video) {
+    if (wish.video || wish.remoteVideo) {
       const player = node('video', '', 'wish-video');
       player.controls = true;
       player.playsInline = true;
       player.preload = 'metadata';
       player.setAttribute('aria-label', 'Birthday video from ' + wish.name);
-      player.src = wish.video;
       const fallback = node('a', 'Download this video', 'ink-link');
-      fallback.href = wish.video;
       fallback.download = '';
       fallback.hidden = true;
       player.addEventListener('error', () => { player.hidden = true; fallback.hidden = false; });
       items.push(player, fallback);
+      if (wish.video) {
+        player.src = fallback.href = wish.video;
+      } else {
+        player.hidden = true;
+        const progress = node('p','Opening video…','field-help');
+        items.push(progress);
+        import('./pages-gift.js?v=direct1').then(module => module.loadVideo(id)).then(url => {
+          player.src = fallback.href = url;
+          player.hidden = false;
+          progress.remove();
+        }).catch(() => {
+          progress.textContent = 'Waiting for the birthday inbox. ';
+          progress.append(action('Try again', () => openWish(id), 'ink-link'));
+        });
+      }
     }
     const actions = node('div', '', 'panel-actions');
     actions.append(action('Wish archive', openArchive, 'ink-link'));
@@ -139,6 +152,8 @@ export function bindGarden(load) {
     empty.hidden = wishes.length > 0;
     const actions = node('div', '', 'panel-actions');
     actions.append(action('Copy guest link', copyGuest, 'ink-link'));
+    const legacyFile = $('#import-flower');
+    if (legacyFile) actions.append(action('Open an older wish file', () => legacyFile.click(), 'ink-link'));
     paint('Wish archive', 'archive', empty, list, actions);
   }
   $('#open-archive').addEventListener('click', openArchive);

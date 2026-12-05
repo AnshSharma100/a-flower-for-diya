@@ -22,22 +22,25 @@ export async function seal(form) {
   const bytes = video?.size ? new Uint8Array(await video.arrayBuffer()) : new Uint8Array();
   const id = crypto.randomUUID();
   const type = video?.type || (video?.name?.toLowerCase().endsWith('.mov') ? 'video/quicktime' : video?.name?.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4');
-  const metadata = utf8.encode(JSON.stringify({id,name,message,date:new Date().toISOString(),type}));
+  const res = await fetch(new URL('recipient.json',site));
+  if (!res.ok) throw new Error('Couldn’t open Diya’s address. Try again.');
+  const recipient = await importRecipient(await res.json(), false);
+  return packWish({id,name,message,date:new Date().toISOString(),type},bytes,recipient);
+}
+export async function packWish(wish, bytes, recipient) {
+  const metadata = utf8.encode(JSON.stringify(wish));
   const plain = new Uint8Array(4 + metadata.length + bytes.length);
   if (plain.length > limit - 300) throw new Error('Choose a smaller video.');
   new DataView(plain.buffer).setUint32(0, metadata.length);
   plain.set(metadata,4);
   plain.set(bytes,4+metadata.length);
-  const res = await fetch(new URL('recipient.json',site));
-  if (!res.ok) throw new Error('Couldn’t open Diya’s address. Try again.');
-  const recipient = await importRecipient(await res.json(), false);
   const key = await crypto.subtle.generateKey(aes, true, ['encrypt']);
   const wrapped = await crypto.subtle.wrapKey('raw',key,recipient,'RSA-OAEP');
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const cipher = await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, plain);
   return new Blob(['BWF1',wrapped,iv,cipher], {type:'application/octet-stream'});
 }
-export async function openWish(blob, recipient) {
+export async function unpackWish(blob, recipient) {
   if (!blob || blob.size > limit || blob.size < 310) throw new Error('Choose a birthday wish file.');
   const bytes = new Uint8Array(await blob.arrayBuffer());
   if (new TextDecoder().decode(bytes.subarray(0,4)) !== 'BWF1') throw new Error('Choose a birthday wish file.');
@@ -45,12 +48,19 @@ export async function openWish(blob, recipient) {
   const plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(260,272)},key,bytes.subarray(272));
   const size = new DataView(plain).getUint32(0);
   if (size > 6144 || size > plain.byteLength-4) throw new Error('Invalid wish.');
-  const {id,name,message,date,type} = JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,size)));
+  const {id,name,message,date,type,hasVideo} = JSON.parse(new TextDecoder().decode(new Uint8Array(plain,4,size)));
   if (typeof id!=='string' || !/^[a-f0-9-]{36}$/.test(id) || typeof name!=='string' || name.length>60 ||
       typeof message!=='string' || message.length>600 || !Number.isFinite(Date.parse(date))) throw new Error('Invalid wish.');
   const wish = {id,name,message,date:new Date(date).toISOString()};
-  if (plain.byteLength>4+size && /^video\/(mp4|webm|quicktime)(;.*)?$/i.test(type))
-    wish.video = URL.createObjectURL(new Blob([plain.slice(4+size)],{type}));
+  const videoBytes = new Uint8Array(plain,4+size);
+  if (hasVideo===true && !videoBytes.length) wish.remoteVideo=true;
+  if ((!message.trim() && !videoBytes.length && !wish.remoteVideo) || videoBytes.length>24*1024*1024 ||
+      (videoBytes.length && !/^video\/(mp4|webm|quicktime)(;.*)?$/i.test(type))) throw new Error('Invalid wish.');
+  return {wish,bytes:videoBytes,type};
+}
+export async function openWish(blob, recipient) {
+  const {wish,bytes,type}=await unpackWish(blob,recipient);
+  if (bytes.length) wish.video=URL.createObjectURL(new Blob([bytes],{type}));
   return wish;
 }
 let database;

@@ -228,12 +228,15 @@ form.addEventListener('submit', async event => {
   }
   pending = true;
   submit.disabled = true;
+  const submitLabel = submit.lastChild;
+  const readyLabel = submitLabel.textContent;
+  submitLabel.textContent = ' Sending…';
   try {
     const data = new FormData(form);
     if (mode === 'video' && clip) data.append('video', clip, clip.name);
     if (document.documentElement.hasAttribute('data-pages')) {
-      const { prepareDelivery } = await import('./pages-guest.js');
-      await prepareDelivery(data);
+      const { sendWish } = await import('./pages-guest.js?v=direct1');
+      await sendWish(data);
     } else {
       const response = await fetch('/api/wishes', { method: 'POST', body: data });
       if (!response.ok) throw new Error((await response.json()).error);
@@ -252,6 +255,7 @@ form.addEventListener('submit', async event => {
   } finally {
     pending = false;
     submit.disabled = false;
+    submitLabel.textContent = readyLabel;
   }
 });
 $('#send-another').addEventListener('click', () => {

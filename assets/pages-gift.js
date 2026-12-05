@@ -1,5 +1,7 @@
-import { decode, importRecipient, keep, openWish, site, stored } from './sealed-wish.js';
+import { decode, importRecipient, keep, openWish, site, stored } from './sealed-wish.js?v=direct1';
+import { inbox } from './inbox.js?v=direct1';
 let content, quiz, recipient;
+let reader;
 const flowers = new Map();
 const cache = new Set();
 let nextMailCheck=0;
@@ -35,6 +37,7 @@ export async function unlock(secret,pin) {
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:pack.slice(16,28)},key,pack.slice(28));
   const bundle=JSON.parse(new TextDecoder().decode(plain));
   recipient=await importRecipient(bundle.recipient,true);
+  reader=bundle.deliveryReadKey;
   const urls=new Map(Object.entries(bundle.media).map(([path,media])=>[path,URL.createObjectURL(new Blob([decode(media.data)],{type:media.type}))]));
   content=bundle.content;
   quiz=bundle.quiz;
@@ -49,19 +52,54 @@ export async function giftData(path) {
   if (path==='/api/content') return content;
   if (path==='/api/quiz') return quiz;
   if (path!=='/api/wishes') throw new Error('Unknown part of the gift.');
-  await collectMail();
-  for (const id of await stored()) {
+  // Preserve notes previously delivered with the old share option.
+  void collectMail();
+  for (const id of await stored().catch(()=>[])) {
     if (cache.has(id)) continue;
     const blob=await stored(id);
     try {
       const wish=await openWish(blob,recipient);
       const old=flowers.get(wish.id);
-      if (old?.video) URL.revokeObjectURL(old.video);
-      flowers.set(wish.id,wish);
+      if(!old?.video || wish.video) {
+        if(old?.video)URL.revokeObjectURL(old.video);
+        flowers.set(wish.id,wish);
+      }
     } catch { /* A file for another gift cannot open in this field. */ }
     cache.add(id);
   }
+  const headers={Authorization:'Bearer '+reader};
+  try {
+    const response=await inbox('/v1/wishes',{headers});
+    const {ids}=await response.json();
+    for(const id of ids) {
+      if(flowers.has(id) || !/^[a-f0-9-]{36}$/.test(id))continue;
+      const reply=await inbox('/v1/wishes/'+id+'?summary=1',{headers});
+      const blob=await reply.blob();
+      const wish=await openWish(blob,recipient);
+      if(wish.id!==id)continue;
+      flowers.set(id,wish);
+      await keep(blob).then(key=>cache.add(key)).catch(()=>{});
+    }
+    const status=document.querySelector('#inbox-status');
+    if(status)status.hidden=true;
+  } catch {
+    const status=document.querySelector('#inbox-status');
+    if(status){status.textContent='Waiting for the birthday inbox to reconnect.';status.hidden=false;}
+  }
   return [...flowers.values()].sort((a,b)=>b.date.localeCompare(a.date));
+}
+const videoTasks=new Map();
+export async function loadVideo(id) {
+  if(flowers.get(id)?.video)return flowers.get(id).video;
+  if(!videoTasks.has(id))videoTasks.set(id,(async()=>{
+    const response=await inbox('/v1/wishes/'+id,{headers:{Authorization:'Bearer '+reader}});
+    const blob=await response.blob();
+    const wish=await openWish(blob,recipient);
+    if(wish.id!==id || !wish.video)throw new Error('Couldn’t open this video.');
+    flowers.set(id,wish);await keep(blob).then(key=>cache.add(key)).catch(()=>{});
+    return wish.video;
+  })().finally(()=>videoTasks.delete(id)));
+  return videoTasks.get(id);
 }
 export function bindImport() {
   const input=document.querySelector('#import-flower');

@@ -1,5 +1,5 @@
-import { unlock, bindImport } from './pages-gift.js';
-import { site } from './sealed-wish.js';
+import { unlock, bindImport } from './pages-gift.js?v=direct1';
+import { site } from './sealed-wish.js?v=direct1';
 const keyName='gift-link:'+site.pathname;
 const match=new URLSearchParams(location.hash.slice(1)).get('k');
 let secret=match;
@@ -31,5 +31,5 @@ form.addEventListener('submit',async event=>{
   document.title=document.querySelector('h1').textContent;
   try { if (sessionStorage.getItem(keyName)) history.replaceState(null,'',location.pathname); } catch {}
   bindImport();
-  await import('./gift.js');
+  await import('./gift.js?v=direct1');
 });
